@@ -71,16 +71,21 @@ The real goal of the project is not the URL shortener itself, but everything aro
 ```
 url-shortener-k8s/
 ├── app/
-│   ├── main.py              # FastAPI app — POST /shorten, GET /{code}
-│   └── redis_client.py      # Redis connection and helper functions
-├── k8s/
-│   ├── deployment.yaml      # Deployment for the FastAPI app
-│   ├── service.yaml         # ClusterIP service for the app
-│   ├── ingress.yaml         # Traefik Ingress — tu-acortador.local
-│   ├── redis-statefulset.yaml   # Redis StatefulSet (alternative to Helm)
-│   └── redis-pvc.yaml       # Persistent Volume Claim for Redis data
-├── Dockerfile               # App image
-├── requirements.txt         # Python dependencies
+│   ├── main.py                  # FastAPI app — POST /shorten, GET /{code}
+│   └── redis_client.py          # Redis connection and helper functions
+├── chart/
+│   ├── Chart.yaml               # Chart metadata (name, version, dependencies)
+│   ├── values.yaml              # Default values — Redis config, replicas, ingress host
+│   ├── values.dev.yaml          # Overrides for local development
+│   ├── values.prod.yaml         # Overrides for production
+│   └── templates/
+│       ├── deployment.yaml      # FastAPI app Deployment
+│       ├── service.yaml         # ClusterIP Service for the app
+│       ├── ingress.yaml         # Traefik Ingress — tu-acortador.local
+│       ├── _helpers.tpl         # Helm template helpers (labels, names)
+│       └── NOTES.txt            # Post-install instructions printed by Helm
+├── Dockerfile                   # App image
+├── requirements.txt             # Python dependencies
 └── README.md
 ```
 
