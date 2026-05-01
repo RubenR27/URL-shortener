@@ -1,0 +1,10 @@
+Congrats! {{ .Release.Name }} have been deployed.
+
+1. Get the app URL:
+   http://{{ .Values.ingress.host }}
+
+2. Try this command:
+   curl -X POST http://{{ .Values.ingress.host }}/shorten -d '{"url": "https://google.com"}'
+
+3. Check the real time logs:
+   kubectl logs -f deployment/{{ include "url-shortener.fullname" . }}

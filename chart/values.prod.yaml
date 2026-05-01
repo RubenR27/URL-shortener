@@ -1,0 +1,10 @@
+replicaCount: 3
+
+ingress:
+  host: tu-acortador.com
+
+redis:
+  master:
+    persistence:
+      enabled: true
+      size: 5Gi

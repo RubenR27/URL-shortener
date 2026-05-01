@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>snip — url shortener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header>
+    <div class="logo">snip<span class="dot">.</span></div>
+    <div class="tagline">k8s-powered url shortener</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1 class="title">MAKE IT<br><span class="title-accent">SHORT.</span></h1>
+      <p class="subtitle">paste a long url. get something clean.</p>
+    </div>
+
+    <div class="card">
+      <div class="input-group">
+        <label class="input-label" for="url-input">long url</label>
+        <div class="input-wrap">
+          <span class="input-prefix">↗</span>
+          <input
+            id="url-input"
+            type="url"
+            placeholder="https://very-long-url.com/with/a/lot/of/paths"
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+        <div class="input-error hidden" id="input-error">please enter a valid url</div>
+      </div>
+
+      <button id="shorten-btn" class="btn-shorten">
+        <span class="btn-text">shorten it</span>
+        <span class="btn-icon">→</span>
+        <span class="btn-loader hidden">
+          <span class="dot-1">.</span><span class="dot-2">.</span><span class="dot-3">.</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="result hidden" id="result">
+      <div class="result-label">your short link</div>
+      <div class="result-row">
+        <a class="result-link" id="result-link" href="#" target="_blank"></a>
+        <button class="btn-copy" id="copy-btn" title="copy to clipboard">
+          <span class="copy-icon">⎘</span>
+          <span class="copy-text">copy</span>
+        </button>
+      </div>
+      <div class="result-original">
+        <span class="result-original-label">from</span>
+        <span class="result-original-url" id="result-original"></span>
+      </div>
+    </div>
+
+    <div class="history hidden" id="history-section">
+      <div class="history-header">
+        <span class="history-title">recent</span>
+        <button class="btn-clear" id="clear-history">clear</button>
+      </div>
+      <ul class="history-list" id="history-list"></ul>
+    </div>
+  </main>
+
+  <footer>
+    <span>running on</span>
+    <span class="footer-badge">k3s</span>
+    <span class="footer-sep">·</span>
+    <span>powered by</span>
+    <span class="footer-badge">redis</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,7 +1,8 @@
 import secrets
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, HttpUrl
+from fastapi.staticfiles import StaticFiles
 
 from .redis_client import (
     save_code,
@@ -10,9 +11,14 @@ from .redis_client import (
 
 app = FastAPI()
 
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
 class ShortenRequest(BaseModel):
     url: HttpUrl
 
+@app.get("/")
+def root():
+    return FileResponse("app/static/index.html")
 
 @app.post("/shorten")
 async def shorten_url(request: ShortenRequest, fastapi_req: Request):

@@ -1,0 +1,15 @@
+replicaCount: 1
+
+ingress:
+  host: dev.acortador.local
+
+redis:
+  architecture: standalone
+  image:
+    registry: docker.io
+    repository: redis
+    tag: "7.4"
+  master:
+    persistence:
+      enabled: true
+      size: 512Mi
