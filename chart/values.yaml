@@ -1,0 +1,21 @@
+replicaCount: 1
+
+image:
+  repository: rupolaso/url-shortener-image
+  tag: "v2"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  host: self.shortener.local
+
+redis:
+  auth:
+    enabled: false
+  master:
+    persistence:
+      size: 1Gi
